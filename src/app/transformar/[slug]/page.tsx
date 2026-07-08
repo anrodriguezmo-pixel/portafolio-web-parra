@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import { DomeMarker } from "@/components/ModuleShapes";
 import { caseStudies, getCaseStudy, getAdjacentCaseStudy } from "@/lib/projects";
 import { stages } from "@/lib/stages";
+import { withBase } from "@/lib/basePath";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -85,7 +86,7 @@ export default async function CaseStudyPage({
 
       <div className="relative mx-auto mt-12 aspect-[16/10] max-w-6xl overflow-hidden px-5 sm:px-8">
         <Image
-          src={project.cover.src}
+          src={withBase(project.cover.src)}
           alt={project.cover.alt}
           fill
           sizes="(min-width: 1024px) 1100px, 92vw"
@@ -155,7 +156,7 @@ export default async function CaseStudyPage({
             <Reveal key={img.src} delay={(i % 2) * 0.08}>
               <div className="relative aspect-[4/3] overflow-hidden bg-bg-raised">
                 <Image
-                  src={img.src}
+                  src={withBase(img.src)}
                   alt={img.alt}
                   fill
                   sizes="(min-width: 640px) 46vw, 92vw"

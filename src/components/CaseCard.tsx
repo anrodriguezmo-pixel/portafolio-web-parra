@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/projects";
+import { withBase } from "@/lib/basePath";
 
 const accentVar: Record<CaseStudy["accent"], string> = {
   azul: "var(--accent-azul)",
@@ -16,7 +17,7 @@ export default function CaseCard({ project }: { project: CaseStudy }) {
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-bg-raised">
         <Image
-          src={project.cover.src}
+          src={withBase(project.cover.src)}
           alt={project.cover.alt}
           fill
           sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
