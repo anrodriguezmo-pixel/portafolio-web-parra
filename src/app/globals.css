@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --color-azul: #003d47;
+  --color-azul-soft: #0a4d59;
+  --color-borgona: #7a3e48;
+  --color-verde: #5f7a56;
+  --color-crema: #e9e7e4;
+  --color-crema-2: #dedbd5;
+  --color-negro: #0d0d0d;
+  --color-blanco: #ffffff;
+
+  --bg: var(--color-crema);
+  --bg-raised: var(--color-blanco);
+  --ink: var(--color-azul);
+  --ink-soft: #3c5b62;
+  --rule: #c9c4bb;
+  --accent-azul: var(--color-azul);
+  --accent-borgona: var(--color-borgona);
+  --accent-verde: var(--color-verde);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1210;
+  --bg-raised: #171b18;
+  --ink: #eef0ea;
+  --ink-soft: #a9b3ab;
+  --rule: #2c332e;
+  --accent-azul: #4fa3b3;
+  --accent-borgona: #c17b8a;
+  --accent-verde: #8fae82;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1210;
+    --bg-raised: #171b18;
+    --ink: #eef0ea;
+    --ink-soft: #a9b3ab;
+    --rule: #2c332e;
+    --accent-azul: #4fa3b3;
+    --accent-borgona: #c17b8a;
+    --accent-verde: #8fae82;
+  }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-accent-azul: var(--accent-azul);
+  --color-accent-borgona: var(--accent-borgona);
+  --color-accent-verde: var(--accent-verde);
+  --color-crema: var(--color-crema);
+  --color-crema-2: var(--color-crema-2);
+  --color-negro: var(--color-negro);
+
+  --font-display: var(--font-montserrat);
+  --font-body: var(--font-worksans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-azul);
+  color: var(--color-crema);
+}
+
+.font-display {
+  font-family: var(--font-montserrat), "Segoe UI", sans-serif;
+}
+
+.measure {
+  max-width: 65ch;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-azul);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
